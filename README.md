@@ -5,7 +5,7 @@ wmrecaptcha
 [![Total Downloads](https://poser.pugx.org/wieni/wmrecaptcha/downloads)](https://packagist.org/packages/wieni/wmrecaptcha)
 [![License](https://poser.pugx.org/wieni/wmrecaptcha/license)](https://packagist.org/packages/wieni/wmrecaptcha)
 
-> Provides an integration with Google's reCAPTCHA service.
+> Provides an integration with Google's reCAPTCHA and Friendly Captcha.
 
 ## Installation
 
@@ -17,6 +17,33 @@ installed using Composer:
 ```
 
 For setup of **reCaptcha key** read [the Wieni Handbook](https://github.com/wieni/handbook/blob/6ede4f8fa761cbd666af68124432997e567ab0e8/engineering/drupal/modules/wmrecaptcha/index.html.md).
+
+## Friendly Captcha
+
+[Friendly Captcha](https://friendlycaptcha.com) is an accessible, EU-based
+alternative to reCAPTCHA. Create an application and an API key with the
+_Captcha Siteverify_ permission in its dashboard, and set these container
+parameters, for example in a service provider:
+
+| Parameter | Value |
+|---|---|
+| `wmrecaptcha.friendlycaptcha.site_key` | The sitekey of the application |
+| `wmrecaptcha.friendlycaptcha.api_key` | The API key (secret) |
+| `wmrecaptcha.friendlycaptcha.endpoint` | `global` (default) or `eu`, which requires an Advanced or Enterprise plan |
+
+Then add the element to a form:
+
+```php
+$form['captcha'] = [
+    '#type' => 'friendlycaptcha',
+];
+```
+
+If the site has a Content Security Policy, allow `https://*.frcapi.com` in
+`frame-src`.
+
+Submissions are accepted without verification, and an error is logged, when
+Friendly Captcha is unreachable or the keys are wrong.
 
 ## Changelog
 All notable changes to this project will be documented in the
