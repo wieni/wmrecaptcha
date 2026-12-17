@@ -1,7 +1,7 @@
 {
     "name": "wieni/wmrecaptcha",
     "type": "drupal-module",
-    "description": "Provides an integration with Google's reCAPTCHA service in Drupal 8",
+    "description": "Provides an integration with Google's reCAPTCHA and Friendly Captcha in Drupal",
     "license": "MIT",
     "authors": [
         {
@@ -16,11 +16,13 @@
     },
     "require-dev": {
         "ergebnis/composer-normalize": "^2.0",
+        "phpunit/phpunit": "^10.5",
         "wieni/wmcodestyle": "^1.3"
     },
     "autoload-dev": {
         "psr-4": {
-            "Drupal\\wmsubscription\\": "src/"
+            "Drupal\\Tests\\wmrecaptcha\\": "tests/src/",
+            "Drupal\\wmrecaptcha\\": "src/"
         }
     },
     "scripts": {

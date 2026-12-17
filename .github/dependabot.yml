@@ -1,0 +1,8 @@
+version: 2
+updates:
+  # The SDK is copied into this module. After an update, also run `npm run copy-sdk`
+  # and change the version in wmrecaptcha.libraries.yml.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
