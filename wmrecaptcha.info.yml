@@ -1,6 +1,6 @@
 name: wmrecaptcha
 type: module
-description: Provides an integration with Google's reCAPTCHA service.
+description: Provides an integration with Google's reCAPTCHA and Friendly Captcha.
 core_version_requirement: ^11.4 || ^12
 package: Wieni
 dependencies: {  }

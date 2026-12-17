@@ -1,6 +1,9 @@
 parameters:
     wmrecaptcha.site_key: ''
     wmrecaptcha.secret_key: ''
+    wmrecaptcha.friendlycaptcha.site_key: ''
+    wmrecaptcha.friendlycaptcha.api_key: ''
+    wmrecaptcha.friendlycaptcha.endpoint: 'global'
 
 services:
     wmrecaptcha:
@@ -11,3 +14,16 @@ services:
             - '%wmrecaptcha.secret_key%'
         calls:
             - [setConfigFactory, ['@config.factory']]
+
+    wmrecaptcha.friendlycaptcha:
+        class: Drupal\wmrecaptcha\FriendlyCaptcha
+        arguments:
+            - '@http_client'
+            - '@logger.channel.wmrecaptcha'
+            - '%wmrecaptcha.friendlycaptcha.site_key%'
+            - '%wmrecaptcha.friendlycaptcha.api_key%'
+            - '%wmrecaptcha.friendlycaptcha.endpoint%'
+
+    logger.channel.wmrecaptcha:
+        parent: logger.channel_base
+        arguments: ['wmrecaptcha']
