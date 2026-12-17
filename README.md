@@ -45,6 +45,10 @@ If the site has a Content Security Policy, allow `https://*.frcapi.com` in
 Submissions are accepted without verification, and an error is logged, when
 Friendly Captcha is unreachable or the keys are wrong.
 
+The module contains a copy of the [SDK](https://github.com/FriendlyCaptcha/friendly-captcha-sdk).
+To update it, change its version in `package.json` and
+`wmrecaptcha.libraries.yml`, and run `npm install && npm run copy-sdk`.
+
 ## Changelog
 All notable changes to this project will be documented in the
 [CHANGELOG](CHANGELOG.md) file.
