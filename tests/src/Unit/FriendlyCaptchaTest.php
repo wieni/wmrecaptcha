@@ -10,6 +10,7 @@ use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 
@@ -38,7 +39,7 @@ class FriendlyCaptchaTest extends TestCase
         self::assertSame('global.frcapi.com', $this->requests[0]['request']->getUri()->getHost());
     }
 
-    /** @dataProvider provideResults */
+    #[DataProvider('provideResults')]
     public function testResult(Response|ConnectException $result, bool $isAccepted, bool $isLogged): void
     {
         self::assertSame($isAccepted, $this->verify($result, 'token', 'global', $isLogged));
@@ -66,7 +67,7 @@ class FriendlyCaptchaTest extends TestCase
         ];
     }
 
-    /** @dataProvider provideUnsolvedResponses */
+    #[DataProvider('provideUnsolvedResponses')]
     public function testUnsolvedResponseIsRejectedWithoutRequest(string $response): void
     {
         self::assertFalse($this->verify(new Response(200, [], '{"success": true}'), $response));
