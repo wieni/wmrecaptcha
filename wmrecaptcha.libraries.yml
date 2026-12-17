@@ -13,3 +13,18 @@ recaptcha-render:
     dependencies:
         - core/drupal
         - core/drupalSettings
+
+# The files in js/friendlycaptcha are unmodified copies from the npm package @friendlycaptcha/sdk.
+friendlycaptcha:
+    remote: https://github.com/FriendlyCaptcha/friendly-captcha-sdk
+    version: 1.1.5
+    license:
+        name: MPL-2.0
+        url: https://www.mozilla.org/en-US/MPL/2.0/
+        gpl-compatible: true
+    js:
+        js/friendlycaptcha/site.min.js: { minified: true, preprocess: false, attributes: { type: module } }
+        js/friendlycaptcha/site.compat.min.js: { minified: true, preprocess: false, attributes: { nomodule: true, defer: true } }
+        js/friendlycaptcha-attach.js: {}
+    dependencies:
+        - core/drupal

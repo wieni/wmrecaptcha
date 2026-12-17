@@ -1,0 +1,10 @@
+{
+    "private": true,
+    "description": "Tracks the JavaScript that is copied into this module, so GitHub can warn about vulnerabilities.",
+    "scripts": {
+        "copy-sdk": "cp node_modules/@friendlycaptcha/sdk/site.min.js node_modules/@friendlycaptcha/sdk/site.compat.min.js node_modules/@friendlycaptcha/sdk/LICENSE js/friendlycaptcha/"
+    },
+    "dependencies": {
+        "@friendlycaptcha/sdk": "1.1.5"
+    }
+}
